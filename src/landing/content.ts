@@ -1,64 +1,59 @@
-// ILLUSTRATIVE PLACEHOLDER DATA — replace with real figures before public launch.
+export const APP_URL = 'https://tutor-iota-silk.vercel.app';
+export const AUTH_URL = `${APP_URL}/login`;
+
 export const announcement = {
-  text: 'Exam season is here: build your WAEC, NECO or JAMB roadmap in 5 minutes',
-  link: 'Start free →',
+  text: 'Exam season is here. Build your WAEC, NECO or JAMB roadmap in 5 minutes.',
+  link: 'Start free',
 };
 
-export const courses = [
-  ['WAEC Physics Mastery', 'Exams', 'Mechanics, waves, electricity and modern physics with Socratic practice on every topic.', '312'],
-  ['JAMB UTME Use of English', 'Exams', 'Lexis, structure, comprehension and oral forms, with timed mock sections.', '289'],
-  ['NECO Mathematics Essentials', 'Exams', 'Number, algebra, geometry and statistics broken into 21-day roadmaps.', '267'],
-  ['ICAN Taxation Foundations', 'Professional', 'Core tax principles, computations and compliance explained step by step.', '244'],
-  ['ACCA Financial Reporting Sprint', 'Professional', 'Standards, statements and exam technique in focused daily sessions.', '231'],
-  ['Intro to Microeconomics', 'University', 'Demand, supply, elasticity and market structures with real-world examples.', '218'],
-  ['Nigerian Tax System Explained', 'Professional', 'Income tax, VAT, company tax and administration, from first principles.', '205'],
-  ['Python for Beginners', 'Skills', 'Variables to functions to small projects, one concept at a time.', '198'],
-  ['HTML & CSS in 14 Days', 'Skills', 'Build and style real pages with a daily practice ticket.', '184'],
-  ['JavaScript Fundamentals', 'Skills', 'Logic, DOM and async basics with instant quiz feedback.', '176'],
-  ['Chemistry: Organic Basics', 'Exams', 'Functional groups, reactions and mechanisms, with spaced flashcards.', '169'],
-  ['Study Skills & Memory', 'Skills', 'Pomodoro, active recall and spaced repetition that actually work.', '158'],
-] as const;
+export const courseCategories = ['All', 'Exams', 'University', 'Professional', 'Skills'] as const;
+export type CourseCategory = Exclude<(typeof courseCategories)[number], 'All'>;
 
+export type Course = {
+  id: string;
+  title: string;
+  category: CourseCategory;
+  summary: string;
+  /** Up to six topics, in teaching order. Course search matches on these. */
+  topics: string[];
+};
+
+export const courses: Course[] = [
+  { id: 'waec-physics', title: 'WAEC Physics Mastery', category: 'Exams', summary: 'Mechanics, waves, electricity and modern physics with Socratic practice on every topic.', topics: ['Mechanics', 'Heat', 'Waves', 'Electricity', 'Magnetism', 'Modern physics'] },
+  { id: 'jamb-english', title: 'JAMB UTME Use of English', category: 'Exams', summary: 'Lexis, structure, comprehension and oral forms, with timed mock sections.', topics: ['Lexis', 'Structure', 'Comprehension', 'Summary', 'Oral forms'] },
+  { id: 'neco-maths', title: 'NECO Mathematics Essentials', category: 'Exams', summary: 'Number, algebra, geometry and statistics broken into daily steps.', topics: ['Number', 'Algebra', 'Geometry', 'Trigonometry', 'Statistics', 'Probability'] },
+  { id: 'organic-chemistry', title: 'Chemistry: Organic Basics', category: 'Exams', summary: 'Functional groups, reactions and mechanisms, with spaced flashcards.', topics: ['Naming', 'Alkanes', 'Alkenes', 'Alcohols', 'Acids and esters', 'Polymers'] },
+  { id: 'microeconomics', title: 'Intro to Microeconomics', category: 'University', summary: 'Demand, supply, elasticity and market structures with real-world examples.', topics: ['Demand', 'Supply', 'Elasticity', 'Costs', 'Market structures'] },
+  { id: 'ican-taxation', title: 'ICAN Taxation Foundations', category: 'Professional', summary: 'Core tax principles, computations and compliance explained step by step.', topics: ['Principles', 'Personal income', 'Company tax', 'Capital gains', 'VAT', 'Compliance'] },
+  { id: 'acca-reporting', title: 'ACCA Financial Reporting Sprint', category: 'Professional', summary: 'Standards, statements and exam technique in focused daily sessions.', topics: ['Framework', 'Assets', 'Liabilities', 'Revenue', 'Group accounts', 'Analysis'] },
+  { id: 'nigerian-tax', title: 'Nigerian Tax System Explained', category: 'Professional', summary: 'Income tax, VAT, company tax and administration, from first principles.', topics: ['Tax structure', 'Income tax', 'Company tax', 'VAT', 'Administration'] },
+  { id: 'python', title: 'Python for Beginners', category: 'Skills', summary: 'Variables to functions to small projects, one concept at a time.', topics: ['Variables', 'Conditions', 'Loops', 'Functions', 'Data structures', 'Mini project'] },
+  { id: 'html-css', title: 'HTML & CSS in 14 Days', category: 'Skills', summary: 'Build and style real pages with a daily practice ticket.', topics: ['HTML structure', 'Forms', 'Selectors', 'Box model', 'Flex and grid', 'Responsive'] },
+  { id: 'javascript', title: 'JavaScript Fundamentals', category: 'Skills', summary: 'Logic, DOM and async basics with instant quiz feedback.', topics: ['Values', 'Functions', 'Arrays', 'Objects', 'The DOM', 'Async'] },
+  { id: 'study-skills', title: 'Study Skills & Memory', category: 'Skills', summary: 'Pomodoro, active recall and spaced repetition that actually work.', topics: ['Focus blocks', 'Active recall', 'Spacing', 'Note-making', 'Exam technique'] },
+];
+
+export const audiences = [
+  { name: 'Secondary school', points: ['Exam roadmaps for WAEC, NECO and JAMB', 'A tutor that explains like a patient teacher', 'Past-question style practice', 'Parent progress reports'] },
+  { name: 'University', points: ['Semester planners that respect your timetable', 'Notes and flashcards from your lecture material', 'Group study rooms', 'Deadline reminders that actually work'] },
+  { name: 'Professionals', points: ['Short daily sessions for busy schedules', 'Exam prep for ICAN, ACCA, CITN and more', 'Spaced repetition so it sticks', 'Progress you can prove'] },
+  { name: 'Schools & teams', points: ['Class dashboards and knowledge-gap heatmaps', 'Assignments with integrity guardrails', 'Parent and teacher views', 'Roster import and bulk onboarding'] },
+];
+
+// PLACEHOLDER QUOTES. Replace with real, permissioned quotes before public launch.
 export const testimonials = [
-  { quote: "The tutor didn't give me the answer. It asked me one question and suddenly I understood why I'd been wrong for weeks.", name: 'Ada N.', role: 'SS3 student, Lagos', accent: 'sunshine' },
-  { quote: 'I set my exam date and it built the whole timetable around my lectures. I just follow the plan.', name: 'Emeka O.', role: '200L Economics', accent: 'sky' },
-  { quote: 'Ten focused minutes a day beat my old all-night cramming. The streak keeps me honest.', name: 'Zainab I.', role: 'Accounting graduate preparing for professional exams', accent: 'coral' },
-  { quote: 'My class can finally see which topics everyone is struggling with before the test, not after.', name: 'Mr. Bello', role: 'Secondary school teacher', accent: 'violet' },
-  { quote: 'Flashcards, notes and quizzes in one place. I stopped juggling five apps.', name: 'Kelechi A.', role: 'Self-taught developer', accent: 'orange' },
-] as const;
+  { quote: 'The tutor didn’t give me the answer. It asked me one question and suddenly I understood why I’d been wrong for weeks.', name: 'Ada N.', role: 'SS3 student, Lagos' },
+  { quote: 'I set my exam date and it built the whole timetable around my lectures. I just follow the plan.', name: 'Emeka O.', role: '200L Economics' },
+  { quote: 'Ten focused minutes a day beat my old all-night cramming. The streak keeps me honest.', name: 'Zainab I.', role: 'Preparing for professional exams' },
+  { quote: 'My class can finally see which topics everyone is struggling with before the test, not after.', name: 'Mr. Bello', role: 'Secondary school teacher' },
+  { quote: 'Flashcards, notes and quizzes in one place. I stopped juggling five apps.', name: 'Kelechi A.', role: 'Self-taught developer' },
+];
 
-export const activityTemplates = [
-  { name: 'Amaka O.', action: 'completed a 25-minute focus session', icon: 'Timer' },
-  { name: 'Tunde A.', action: 'reached a 14-day streak', icon: 'Flame' },
-  { name: 'Chioma E.', action: 'scored 92% on Quizicle: Organic Chemistry', icon: 'CheckCircle2' },
-  { name: 'Ibrahim S.', action: 'joined the study group SS3 Physics Squad', icon: 'Users' },
-  { name: 'Ngozi M.', action: 'created the course ICAN Taxation', icon: 'BookOpen' },
-  { name: 'Segun B.', action: 'unlocked the Note Maker achievement', icon: 'Award' },
-  { name: 'Fatima K.', action: 'reviewed 40 flashcards', icon: 'Layers' },
-] as const;
-
-export const partners = ['Lagos Scholars Hub', 'Unity Tutorial Centre', 'Northgate College', 'Delta Study Circle', 'Campus Learning Club'];
-export const pricingPlans = [
-  {
-    name: 'Free',
-    price: '₦0',
-    note: null,
-    features: ['Access to core study tools', 'Standard AI tutor response', 'Basic progress tracking'],
-    action: 'Current Plan',
-  },
-  {
-    name: 'Pro',
-    price: '₦2,500',
-    note: 'Placeholder price - subject to confirmation',
-    features: ['Everything in Free', 'Unlimited AI Socratic guidance', 'Advanced Analytics & Gaps diagnosis', 'Priority study session access'],
-    action: 'Upgrade to Pro',
-  },
-  {
-    name: 'Elite',
-    price: '₦5,000',
-    note: 'Placeholder price - subject to confirmation',
-    features: ['Everything in Pro', '1-on-1 AI Tutoring custom agents', 'Unlimited practice quizzes & flashcards', '24/7 Priority support'],
-    action: 'Upgrade to Elite',
-  },
-] as const;
-export const searchCourses = courses.map((course) => course[0]);
+// Mirrors the plans page in the app (/pricing). Keep the two in step.
+export const freePlan = ['5 Lumo questions a day', 'Quizzes and flashcards on any topic', '20 card reviews a day', 'Exam mode for one exam at a time', '2 study groups and 2 study rooms a day', 'Progress for the last 7 days'];
+export const plusPlan = ['60 Lumo questions a day, up to 500 a month', 'Quizzes and flashcards from your own files', 'Unlimited card reviews', 'Exam mode for all your exams', '10 study groups and 10 study rooms a day', 'Your full progress history'];
+export const plusPrices = [
+  { name: 'Monthly', price: '₦2,400', detail: 'Renews every month until you cancel' },
+  { name: 'Semester', price: '₦7,500', detail: '120 days, about ₦1,875 a month. Never renews' },
+  { name: 'Yearly', price: '₦18,000', detail: '₦1,500 a month, renews every year' },
+];
