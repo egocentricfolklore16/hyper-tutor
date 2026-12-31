@@ -1,5 +1,6 @@
-export const APP_URL = 'https://hypertutor.com.ng';
-export const AUTH_URL = `${APP_URL}/login`;
+export const APP_URL = 'https://app.hypertutor.com.ng';
+export const LOGIN_URL = `${APP_URL}/login`;
+export const SIGNUP_URL = `${APP_URL}/signup`;
 
 export const announcement = {
   text: 'Exam season is here. Build your WAEC, NECO or JAMB roadmap in 5 minutes.',
@@ -14,7 +15,7 @@ export type Course = {
   title: string;
   category: CourseCategory;
   summary: string;
-  /** Up to six topics, in teaching order. Course search matches on these. */
+  /** Up to six topics, in teaching order. Shown as the course syllabus. */
   topics: string[];
 };
 
@@ -34,10 +35,10 @@ export const courses: Course[] = [
 ];
 
 export const audiences = [
-  { name: 'Secondary school', points: ['Exam roadmaps for WAEC, NECO and JAMB', 'A tutor that explains like a patient teacher', 'Past-question style practice', 'Parent progress reports'] },
-  { name: 'University', points: ['Semester planners that respect your timetable', 'Notes and flashcards from your lecture material', 'Group study rooms', 'Deadline reminders that actually work'] },
-  { name: 'Professionals', points: ['Short daily sessions for busy schedules', 'Exam prep for ICAN, ACCA, CITN and more', 'Spaced repetition so it sticks', 'Progress you can prove'] },
-  { name: 'Schools & teams', points: ['Class dashboards and knowledge-gap heatmaps', 'Assignments with integrity guardrails', 'Parent and teacher views', 'Roster import and bulk onboarding'] },
+  { name: 'Secondary school', copy: 'Roadmaps for WAEC, NECO and JAMB, practice in the style of past questions, and a tutor with the patience to explain it again. Parents can follow along with progress reports.' },
+  { name: 'University', copy: 'A semester plan that respects your timetable, notes and flashcards made from your own lecture material, and rooms to study in as a group.' },
+  { name: 'Professionals', copy: 'Short daily sessions that fit around work, with preparation for ICAN, ACCA, CITN and more, and spaced repetition so it stays with you.' },
+  { name: 'Schools and teams', copy: 'Class dashboards that show where knowledge is thin, assignments with integrity guardrails, and separate views for teachers and parents.' },
 ];
 
 // PLACEHOLDER QUOTES. Replace with real, permissioned quotes before public launch.
@@ -46,7 +47,6 @@ export const testimonials = [
   { quote: 'I set my exam date and it built the whole timetable around my lectures. I just follow the plan.', name: 'Emeka O.', role: '200L Economics' },
   { quote: 'Ten focused minutes a day beat my old all-night cramming. The streak keeps me honest.', name: 'Zainab I.', role: 'Preparing for professional exams' },
   { quote: 'My class can finally see which topics everyone is struggling with before the test, not after.', name: 'Mr. Bello', role: 'Secondary school teacher' },
-  { quote: 'Flashcards, notes and quizzes in one place. I stopped juggling five apps.', name: 'Kelechi A.', role: 'Self-taught developer' },
 ];
 
 // Mirrors the plans page in the app (/pricing). Keep the two in step.
@@ -56,4 +56,20 @@ export const plusPrices = [
   { name: 'Monthly', price: '₦2,400', detail: 'Renews every month until you cancel' },
   { name: 'Semester', price: '₦7,500', detail: '120 days, about ₦1,875 a month. Never renews' },
   { name: 'Yearly', price: '₦18,000', detail: '₦1,500 a month, renews every year' },
+];
+
+export const studyFor = ['WAEC', 'NECO', 'JAMB', 'University', 'ICAN', 'ACCA', 'CITN', 'Python', 'JavaScript'];
+
+/** The sample deck people can flip through on the landing page. */
+export const sampleCards = [
+  { course: 'WAEC Physics', question: 'A bus brakes and you lurch forward. Which law explains it?', answer: 'Newton’s first law. Your body keeps moving until a force stops it.' },
+  { course: 'Microeconomics', question: 'Price goes up, but people buy almost the same amount. What is demand?', answer: 'Inelastic. Quantity barely responds to a change in price.' },
+  { course: 'Organic Chemistry', question: 'Which functional group do all alcohols share?', answer: 'The hydroxyl group, –OH.' },
+  { course: 'Python', question: 'What does len("Lagos") return?', answer: '5. It counts the characters in the string.' },
+];
+
+export const system = [
+  { title: 'Start with a plan you can follow', copy: 'Set your exam date and topics. Your week fills with sessions that fit around lectures, work and rest.', points: ['Exam roadmaps', 'Weekly planner', 'Deadlines in view', 'Protected time'] },
+  { title: 'Get unstuck without being handed the answer', copy: 'Lumo asks the question that gets you moving. You decide how much help you want.', points: ['Always guide first', 'Hints, then the answer', 'Direct help', 'Past-question practice'] },
+  { title: 'Come back tomorrow', copy: 'Small daily goals make it easier to show up on a hard day, and friends make it harder to skip.', points: ['Daily streaks', 'XP and challenges', 'Study groups', 'Shared rooms'] },
 ];

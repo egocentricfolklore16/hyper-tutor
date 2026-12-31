@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
-import owlWingsUpWebp from '../assets/mascot/owl-wings-up.webp';
 import { Audience, Courses, Pricing, Voices } from './sections/Catalogue';
 import { Closing, Consent, CONSENT_KEY, Footer } from './sections/Closing';
 import { Header } from './sections/Header';
 import { Hero } from './sections/Hero';
-import { Lumo } from './sections/Lumo';
-import { Tools } from './sections/Tools';
+import { Learn, FreePlan } from './sections/Learn';
+import { Studio } from './sections/Studio';
+import { System } from './sections/System';
+import { Inside, Tools } from './sections/Tools';
 
 const structuredData = [
   { '@context': 'https://schema.org', '@type': 'Organization', name: 'Hyper Tutor', url: 'https://hypertutor.com.ng/' },
@@ -28,16 +29,19 @@ export function Landing() {
 
   return (
     <>
-      <link rel="preload" as="image" href={owlWingsUpWebp} type="image/webp" />
       <Header />
       <main id="main">
         <Hero />
-        <Lumo />
+        <Learn />
+        <FreePlan />
+        <System />
+        <Inside />
         <Tools />
+        <Studio />
         <Courses />
         <Audience />
-        <Voices />
         <Pricing />
+        <Voices />
         <Closing />
       </main>
       <Footer onCookieSettings={() => setConsentOpen(true)} />

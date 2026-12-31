@@ -1,28 +1,28 @@
 import { ArrowRight } from 'lucide-react';
-import { HyperOwl } from '../../components/mascot/HyperOwl';
-import { AUTH_URL } from '../content';
+import { SIGNUP_URL, studyFor } from '../content';
 import { useInstallPrompt } from '../hooks/useInstallPrompt';
-import { Shot } from './Shot';
+import { LumoInMist } from './shared';
 
 export function Hero() {
   const { available, install } = useInstallPrompt();
   return (
     <section className="hero" id="top" aria-labelledby="hero-title">
-      <div className="hero-top">
-        <div className="hero-copy">
-          <h1 id="hero-title">Learning still starts with <em>you</em></h1>
-          <p>Hyper Tutor asks the right questions, plans your week and keeps you showing up, whether you’re chasing JAMB, a degree or your next professional exam.</p>
-          <div className="button-row">
-            <a className="button" href={AUTH_URL}>Start learning free <ArrowRight size={18} aria-hidden="true" /></a>
-            {available && <button className="button button-quiet" onClick={() => void install()}>Install the app</button>}
-          </div>
-          <p className="hero-note">Free, always. No card needed. Works on any phone.</p>
+      <span className="hero-ghost" aria-hidden="true">HYPER</span>
+      <h1 id="hero-title"><span className="hero-word">Learning</span> <span className="hero-rest">still starts with <em>you</em></span></h1>
+      <div className="hero-stage">
+        <LumoInMist className="hero-owl" eager />
+        <div className="hero-side">
+        <p>Lumo asks the right questions, plans your week and keeps you showing up, for JAMB, a degree or your next professional exam.</p>
+        <div className="button-row">
+          <a className="button button-ink" href={SIGNUP_URL}>Start learning free <ArrowRight size={18} aria-hidden="true" /></a>
+          {available
+            ? <button className="button button-glass" onClick={() => void install()}>Install the app</button>
+            : <a className="button button-glass" href="#tour">See inside the app</a>}
         </div>
-        <HyperOwl className="hero-owl" pose="wings-up" size={360} />
+        </div>
       </div>
-      <div className="hero-screens" id="dashboard">
-        <Shot className="hero-desktop" name="dashboard" alt="The Hyper Tutor dashboard: a course to continue, an exam countdown, flashcards due today and a weekly study challenge." />
-        <Shot className="hero-phone" name="phone" alt="The same dashboard on a phone." />
+      <div className="marquee" role="group" aria-label="What you can study for">
+        {[false, true].map((copy) => <ul key={String(copy)} aria-hidden={copy}>{studyFor.map((name) => <li key={name}>{name}</li>)}</ul>)}
       </div>
     </section>
   );

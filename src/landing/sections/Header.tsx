@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, ChevronDown, Menu, Moon, Search, Sun, X } from 'lucide-react';
-import { announcement, AUTH_URL, courses } from '../content';
+import { ChevronDown, Menu, Moon, Sun, X } from 'lucide-react';
+import { announcement, LOGIN_URL, SIGNUP_URL } from '../content';
 import { track } from '../analytics';
 import { useTheme } from '../hooks/useTheme';
 import { Logo } from './shared';
@@ -20,6 +20,9 @@ const pageLinks = [
   { href: '#pricing', name: 'Pricing' },
 ];
 
+/** Copies per half of the news bar. The two halves are identical, so the loop has no visible seam. */
+const tickerCopies = [0, 1, 2, 3];
+
 function Announcement() {
   const [hidden, setHidden] = useState(() => {
     try { return localStorage.getItem('ht-announcement-dismissed') !== null; } catch { return false; }
@@ -31,7 +34,18 @@ function Announcement() {
   };
   return (
     <div className="announcement" role="region" aria-label="Announcement">
-      <p>{announcement.text} <a href={AUTH_URL}>{announcement.link}</a></p>
+      <div className="ticker">
+        <div className="ticker-track">
+          {[0, 1].map((half) => (
+            <div className="ticker-half" key={half}>
+              {tickerCopies.map((copy) => {
+                const repeat = half + copy > 0; // only the first copy is read out or reached by keyboard
+                return <p key={copy} aria-hidden={repeat || undefined}>{announcement.text} <a href={SIGNUP_URL} tabIndex={repeat ? -1 : undefined}>{announcement.link}</a></p>;
+              })}
+            </div>
+          ))}
+        </div>
+      </div>
       <button className="icon-button" onClick={dismiss} aria-label="Dismiss announcement"><X size={16} /></button>
     </div>
   );
@@ -50,18 +64,11 @@ function useDialog() {
 export function Header() {
   const { dark, toggle } = useTheme();
   const [productOpen, setProductOpen] = useState(false);
-  const [query, setQuery] = useState('');
   const productRef = useRef<HTMLDivElement>(null);
-  const search = useDialog();
   const drawer = useDialog();
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      const target = event.target as HTMLElement;
-      if (event.key === '/' && !target.closest('input, textarea, select, dialog')) {
-        event.preventDefault();
-        search.open();
-      }
       if (event.key === 'Escape') setProductOpen(false);
     };
     const onPointer = (event: PointerEvent) => {
@@ -74,9 +81,6 @@ export function Header() {
       window.removeEventListener('pointerdown', onPointer);
     };
   }, []);
-
-  const term = query.trim().toLowerCase();
-  const results = courses.filter((course) => `${course.title} ${course.topics.join(' ')}`.toLowerCase().includes(term));
 
   return (
     <>
@@ -102,35 +106,19 @@ export function Header() {
             {pageLinks.map((link) => <a className="nav-link" key={link.href} href={link.href}>{link.name}</a>)}
           </div>
           <div className="nav-actions">
-            <button className="search-trigger" onClick={search.open} aria-label="Search courses"><Search size={17} aria-hidden="true" /><span>Find a course</span><kbd>/</kbd></button>
             <button className="icon-button" onClick={toggle} aria-label={dark ? 'Use light mode' : 'Use dark mode'}>{dark ? <Sun size={19} /> : <Moon size={19} />}</button>
-            <a className="nav-link nav-signin" href={AUTH_URL}>Sign in</a>
-            <a className="button button-small nav-start" href={AUTH_URL}>Start free</a>
+            <a className="nav-link nav-signin" href={LOGIN_URL}>Sign in</a>
+            <a className="button button-small nav-start" href={SIGNUP_URL}>Start free</a>
             <button className="icon-button nav-menu" onClick={drawer.open} aria-label="Open menu"><Menu size={22} /></button>
           </div>
         </nav>
       </header>
 
-      <dialog className="search-dialog" ref={search.ref} aria-label="Find a course" onClick={(event) => { if (event.target === event.currentTarget) search.close(); }}>
-        <div className="search-field">
-          <Search size={19} aria-hidden="true" />
-          <input autoFocus value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Course or topic, e.g. electricity" aria-label="Course or topic" />
-          <button className="icon-button" onClick={search.close} aria-label="Close search"><X size={19} /></button>
-        </div>
-        <div className="search-results">
-          {results.map((course) => (
-            <a className="search-result" key={course.id} href={AUTH_URL}><span><b>{course.title}</b><small>{course.topics.join(', ')}</small></span><ArrowRight size={16} aria-hidden="true" /></a>
-          ))}
-          {results.length === 0 && <p>No ready-made course for “{query}” yet. <a href={AUTH_URL}>Sign up</a> and the AI will build one with you.</p>}
-        </div>
-      </dialog>
-
       <dialog className="drawer" ref={drawer.ref} aria-label="Menu" onClick={(event) => { if (event.target === event.currentTarget || (event.target as HTMLElement).closest('a')) drawer.close(); }}>
         <div className="drawer-body">
           <div className="drawer-top"><Logo /><button className="icon-button" onClick={drawer.close} aria-label="Close menu"><X size={22} /></button></div>
-          <button className="drawer-search" onClick={() => { drawer.close(); search.open(); }}><Search size={18} aria-hidden="true" />Find a course</button>
           <div className="drawer-links">{[...pageLinks, ...productLinks].map((link) => <a key={link.href} href={link.href}>{link.name}</a>)}</div>
-          <div className="drawer-actions"><a className="button button-quiet" href={AUTH_URL}>Sign in</a><a className="button" href={AUTH_URL}>Start free</a></div>
+          <div className="drawer-actions"><a className="button button-quiet" href={LOGIN_URL}>Sign in</a><a className="button" href={SIGNUP_URL}>Start free</a></div>
         </div>
       </dialog>
     </>

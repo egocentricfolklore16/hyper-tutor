@@ -7,9 +7,13 @@ const files = import.meta.glob<string>('../../assets/app/*.webp', { eager: true,
 const sizes = {
   dashboard: [1440, 900], phone: [390, 844], lumo: [420, 836], review: [752, 540],
   quizicle: [926, 560], focus: [976, 633], progress: [822, 530], planner: [822, 640],
+  'tour-lumo': [1440, 900], 'tour-planner': [1440, 900], 'tour-focus': [1440, 900],
+  'phone-lumo': [390, 844], 'phone-planner': [390, 844], 'phone-focus': [390, 844],
 } as const;
 
-export function Shot({ name, alt, className = '' }: { name: keyof typeof sizes; alt: string; className?: string }) {
+export type ShotName = keyof typeof sizes;
+
+export function Shot({ name, alt, className = '' }: { name: ShotName; alt: string; className?: string }) {
   const [width, height] = sizes[name];
   // The hidden theme's image is display: none, so lazy loading never fetches it.
   return (
