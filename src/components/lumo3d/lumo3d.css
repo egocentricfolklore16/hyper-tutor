@@ -1,0 +1,6 @@
+.lumo3d { position: relative; aspect-ratio: 5 / 4; }
+.lumo3d canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .35s; }
+.lumo3d[data-state="ready"] canvas { opacity: 1; }
+.lumo3d-fallback { position: absolute; inset: 0; display: grid; place-items: end center; pointer-events: none; }
+.lumo3d.is-turnable { cursor: grab; touch-action: pan-y; user-select: none; }
+.lumo3d.is-turnable:active { cursor: grabbing; }

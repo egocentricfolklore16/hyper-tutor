@@ -1,20 +1,18 @@
 import { useState, type FormEvent } from 'react';
 import { ArrowRight } from 'lucide-react';
-import { HyperOwl } from '../../components/mascot/HyperOwl';
+import owl from '../../assets/mascot/owl-wings-up.webp';
 import { submitWaitlistEmail } from '../api';
-import { APP_URL, AUTH_URL } from '../content';
+import { APP_URL, LOGIN_URL, SIGNUP_URL } from '../content';
 import { cheerOwl, Logo, setOwlThinking } from './shared';
 
 export function Closing() {
   return (
-    <section className="band closing" aria-labelledby="closing-title">
-      <div className="band-inner">
-        <div>
-          <h2 id="closing-title">Your first session can be today</h2>
-          <p>Create a free account, set your exam date and find your people. Every streak, quiz and study group moves you forward together.</p>
-          <a className="button button-mint" href={AUTH_URL}>Create my free account <ArrowRight size={18} aria-hidden="true" /></a>
-        </div>
-        <HyperOwl className="closing-owl" pose="wings-up" size={340} />
+    <section className="closing" aria-labelledby="closing-title">
+      <div className="wrap">
+        <h2 id="closing-title">Your first session can be today</h2>
+        <p>Create a free account, set your exam date and let Lumo plan the first week.</p>
+        <a className="button button-ink" href={SIGNUP_URL}>Create my free account <ArrowRight size={18} aria-hidden="true" /></a>
+        <img src={owl} alt="" width={440} loading="lazy" />
       </div>
     </section>
   );
@@ -48,7 +46,7 @@ function Newsletter() {
 
 const footerLinks = [
   { heading: 'Product', links: [['Lumo, AI tutor', '#lumo'], ['Planner', '#planner'], ['Flashcards', '#flashcards'], ['Quizicle', '#quizicle'], ['Focus sessions', '#workspace'], ['Progress', '#progress']] },
-  { heading: 'Explore', links: [['Who it’s for', '#audience'], ['Courses', '#courses'], ['Pricing', '#pricing'], ['Sign in', AUTH_URL]] },
+  { heading: 'Explore', links: [['Who it’s for', '#audience'], ['Courses', '#courses'], ['Pricing', '#pricing'], ['Sign in', LOGIN_URL]] },
 ] as const;
 
 export function Footer({ onCookieSettings }: { onCookieSettings: () => void }) {
@@ -61,6 +59,7 @@ export function Footer({ onCookieSettings }: { onCookieSettings: () => void }) {
         ))}
         <Newsletter />
       </div>
+      <p className="wordmark" aria-hidden="true">Hyper Tutor</p>
       <div className="footer-legal"><span>© {new Date().getFullYear()} Hyper Tutor</span><a href={`${APP_URL}/terms`}>Terms</a><a href={`${APP_URL}/privacy`}>Privacy</a><button onClick={onCookieSettings}>Cookie settings</button></div>
     </footer>
   );
