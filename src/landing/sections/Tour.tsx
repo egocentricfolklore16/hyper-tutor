@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { Pause, Play } from 'lucide-react';
+import { prefersReducedMotion, useBrowserValue } from '../hooks/useBrowserValue';
 import { Shot, type ShotName } from './Shot';
 
 type Step = { id: string; label: string; copy: string; shot: ShotName; phone: ShotName; alt: string; zoom: [scale: number, x: string, y: string] };
@@ -14,8 +15,8 @@ const steps: Step[] = [
 
 export function Tour() {
   const [active, setActive] = useState(0);
-  const [still] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const [playing, setPlaying] = useState(!still);
+  const still = useBrowserValue(prefersReducedMotion, false);
+  const [playing, setPlaying] = useState(true);
   const [inView, setInView] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -47,7 +48,7 @@ export function Tour() {
           </div>
         ))}
       </div>
-      <div className="tour-controls" data-playing={playing && inView}>
+      <div className="tour-controls" data-playing={playing && inView && !still}>
         <div className="tour-tabs" role="tablist" aria-label="Look inside the app" onKeyDown={onKeyDown}>
           {steps.map((step, index) => (
             <button key={step.id} ref={(node) => { tabs.current[index] = node; }} role="tab" id={`tour-tab-${step.id}`} aria-controls={`tour-${step.id}`} aria-selected={index === active} tabIndex={index === active ? 0 : -1} onClick={() => choose(index)}>

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ChevronDown, Menu, Moon, Sun, X } from 'lucide-react';
 import { announcement, LOGIN_URL, SIGNUP_URL } from '../content';
 import { track } from '../analytics';
+import { useBrowserValue } from '../hooks/useBrowserValue';
 import { useTheme } from '../hooks/useTheme';
 import { Logo } from './shared';
 
@@ -24,10 +25,11 @@ const pageLinks = [
 const tickerCopies = [0, 1, 2, 3];
 
 function Announcement() {
-  const [hidden, setHidden] = useState(() => {
+  const closedBefore = useBrowserValue(() => {
     try { return localStorage.getItem('ht-announcement-dismissed') !== null; } catch { return false; }
-  });
-  if (hidden) return null;
+  }, false);
+  const [hidden, setHidden] = useState(false);
+  if (hidden || closedBefore) return null;
   const dismiss = () => {
     setHidden(true);
     try { localStorage.setItem('ht-announcement-dismissed', String(Date.now())); } catch { /* ignore */ }

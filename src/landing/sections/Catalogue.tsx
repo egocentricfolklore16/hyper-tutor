@@ -2,6 +2,7 @@ import { Fragment, useState } from 'react';
 import { Check } from 'lucide-react';
 import { audiences, SIGNUP_URL, courseCategories, courses, freePlan, plusPlan, plusPrices, testimonials } from '../content';
 import { track } from '../analytics';
+import { useBrowserValue } from '../hooks/useBrowserValue';
 import { SectionHead } from './shared';
 import { TourFilm } from './TourFilm';
 
@@ -21,9 +22,13 @@ export function Audience() {
 
 const SAVED_KEY = 'ht-saved-courses';
 
-function readSaved(): string[] {
+function readSaved(): string {
+  try { return localStorage.getItem(SAVED_KEY) ?? '[]'; } catch { return '[]'; }
+}
+
+function parseSaved(json: string): string[] {
   try {
-    const value: unknown = JSON.parse(localStorage.getItem(SAVED_KEY) ?? '[]');
+    const value: unknown = JSON.parse(json);
     return Array.isArray(value) ? value.filter((id): id is string => typeof id === 'string') : [];
   } catch { return []; }
 }
@@ -31,7 +36,9 @@ function readSaved(): string[] {
 export function Courses() {
   const [filter, setFilter] = useState<(typeof courseCategories)[number]>('All');
   const [openId, setOpenId] = useState(courses[0].id);
-  const [saved, setSaved] = useState(readSaved);
+  const savedBefore = useBrowserValue(readSaved, '[]');
+  const [savedNow, setSaved] = useState<string[] | null>(null);
+  const saved = savedNow ?? parseSaved(savedBefore);
   const inCategory = (category: typeof filter) => courses.filter((course) => category === 'All' || course.category === category);
   const visible = inCategory(filter);
   const choose = (category: typeof filter) => {
@@ -85,7 +92,7 @@ export function Voices() {
     <section className="section" id="stories" aria-labelledby="voices-title">
       <div className="wrap">
         <SectionHead id="voices-title" title="What studying with Lumo can feel like">Illustrative stories, not quotes from named customers.</SectionHead>
-        <ul className="voices">
+        <ul className="voices" data-nosnippet>
           {testimonials.map((voice, index) => (
             <Fragment key={voice.name}>
               <li className="card voice"><figure><blockquote>“{voice.quote}”</blockquote><figcaption><span aria-hidden="true">{voice.name[0]}</span><div><b>{voice.name}</b>{voice.role}</div></figcaption></figure></li>

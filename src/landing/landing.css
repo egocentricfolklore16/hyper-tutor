@@ -64,6 +64,7 @@ button:disabled { cursor: default; }
 
 /* Header */
 .announcement { display: flex; align-items: center; background: var(--band); color: var(--band-ink); font-size: .9375rem; }
+.news-closed .announcement { display: none; }
 .ticker { flex: 1; min-width: 0; overflow: clip; }
 .ticker-track { display: flex; width: max-content; min-width: 200%; animation: ticker 55s linear infinite; }
 .ticker-half { display: flex; flex: 1 0 auto; justify-content: space-around; }

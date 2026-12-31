@@ -4,10 +4,13 @@ import filmMp4 from '../../assets/video/study-night.mp4';
 import filmWebm from '../../assets/video/study-night.webm';
 import poster from '../../assets/video/study-night.webp';
 import { system } from '../content';
+import { prefersReducedMotion, useBrowserValue } from '../hooks/useBrowserValue';
 
 function Film() {
   const video = useRef<HTMLVideoElement>(null);
-  const [wanted, setWanted] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const reduced = useBrowserValue(prefersReducedMotion, true);
+  const [choice, setWanted] = useState<boolean | null>(null);
+  const wanted = choice ?? !reduced;
   const [inView, setInView] = useState(false);
   const [playing, setPlaying] = useState(false);
 
@@ -45,7 +48,7 @@ function Film() {
 
   return (
     <>
-      <video ref={video} poster={poster} muted loop playsInline preload="auto" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} aria-label="A student working at a desk at night while Lumo the owl helps">
+      <video ref={video} poster={poster} muted loop playsInline preload="metadata" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} aria-label="A student working at a desk at night while Lumo the owl helps">
         <source src={filmMp4} type="video/mp4" />
         <source src={filmWebm} type="video/webm" />
       </video>

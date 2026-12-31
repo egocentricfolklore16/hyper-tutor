@@ -1,8 +1,11 @@
 import React from 'react';
-import ReactDOM from 'react-dom/client';
+import { createRoot, hydrateRoot } from 'react-dom/client';
 import { Landing } from './landing/Landing';
 import './landing/landing.css';
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
-  <React.StrictMode><Landing /></React.StrictMode>,
-);
+const root = document.getElementById('root')!;
+const page = <React.StrictMode><Landing /></React.StrictMode>;
+
+// The production build already contains the page's HTML (scripts/prerender.mjs); the dev server starts empty.
+if (root.firstElementChild) hydrateRoot(root, page);
+else createRoot(root).render(page);
