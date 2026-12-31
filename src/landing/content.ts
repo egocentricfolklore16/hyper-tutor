@@ -1,4 +1,4 @@
-export const APP_URL = 'https://tutor-iota-silk.vercel.app';
+export const APP_URL = 'https://hypertutor.com.ng';
 export const AUTH_URL = `${APP_URL}/login`;
 
 export const announcement = {
