@@ -28,25 +28,10 @@ jobs:
       - run: npm ci
       - run: npm run build
 
-      - name: Check that this is the right Hostinger folder
+      - name: Publish to Hostinger
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
         env:
           FTP_SERVER: ${{ secrets.HOSTINGER_FTP_SERVER }}
           FTP_USERNAME: ${{ secrets.HOSTINGER_FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
-        run: bash scripts/check-ftp-folder.sh
-
-      # Uploads only what changed. It deletes only files that it uploaded itself
-      # earlier, so .htaccess, the app and anything else in the folder stay as they are.
-      - name: Upload to Hostinger
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
-        uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # v4.4.0
-        with:
-          server: ${{ secrets.HOSTINGER_FTP_SERVER }}
-          username: ${{ secrets.HOSTINGER_FTP_USERNAME }}
-          password: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
-          protocol: ftps
-          local-dir: ./dist/
-          server-dir: ./
-          state-name: .landing-page-sync.json
-          timeout: 120000
+        run: bash scripts/publish-ftp.sh
