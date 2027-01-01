@@ -10,6 +10,12 @@ for name in FTP_SERVER FTP_USERNAME FTP_PASSWORD; do
   fi
 done
 
+case "$FTP_SERVER" in
+  *[!A-Za-z0-9.-]*)
+    echo "::error::HOSTINGER_FTP_SERVER must be only the FTP IP from Hostinger, such as 123.45.67.89, without ftp://, a port or spaces."
+    exit 1 ;;
+esac
+
 quote() { local v=${1//\\/\\\\}; printf '%s' "${v//\"/\\\"}"; }
 
 # The login goes through stdin, so it never appears in the process list.
