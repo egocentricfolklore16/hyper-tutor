@@ -1,0 +1,24 @@
+# Hyper Tutor landing page. The app lives at app.hypertutor.com.ng.
+Options -MultiViews
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /
+
+# The landing page itself, and real files.
+RewriteRule ^$ - [L]
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [L]
+
+# A missing script or image stays a 404.
+RewriteRule ^(assets|icons)/ - [L]
+RewriteRule \.(js|css|map|png|jpe?g|gif|svg|webp|ico|json|webmanifest|woff2?)$ - [NC,L]
+
+# Old app links, such as /login and links in emails already sent, go to the app.
+RewriteRule ^(.*)$ https://app.hypertutor.com.ng/$1 [R=302,L,NE]
+</IfModule>
+
+<IfModule mod_headers.c>
+<Files "sw.js">
+Header set Cache-Control "no-cache"
+</Files>
+</IfModule>
