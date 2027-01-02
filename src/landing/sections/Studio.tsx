@@ -8,7 +8,7 @@ export function Studio() {
         <div className="buddy">
           <div className="buddy-copy">
             <h2 id="studio-title">Meet Lumo, your AI study partner</h2>
-            <p>Ask about anything you’re studying. Lumo can explain it simply, quiz you on it or work through past questions with you.</p>
+            <p>Ask about anything you’re studying. Lumo can explain it simply, quiz you on it or work through a question you’re stuck on. Lumo is an AI and can be wrong, so check important answers.</p>
             <a className="button button-white" href={SIGNUP_URL}>Ask Lumo something</a>
           </div>
           <LumoInMist className="buddy-owl" />

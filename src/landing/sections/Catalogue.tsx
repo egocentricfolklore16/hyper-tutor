@@ -1,8 +1,7 @@
-import { Fragment, useState } from 'react';
+import { useState } from 'react';
 import { Check } from 'lucide-react';
-import { audiences, SIGNUP_URL, courseCategories, courses, freePlan, plusPlan, plusPrices, testimonials } from '../content';
+import { audiences, SIGNUP_URL, courseCategories, courses, freePlan, plusPlan, plusPrices } from '../content';
 import { track } from '../analytics';
-import { useBrowserValue } from '../hooks/useBrowserValue';
 import { SectionHead } from './shared';
 import { TourFilm } from './TourFilm';
 
@@ -20,25 +19,9 @@ export function Audience() {
   );
 }
 
-const SAVED_KEY = 'ht-saved-courses';
-
-function readSaved(): string {
-  try { return localStorage.getItem(SAVED_KEY) ?? '[]'; } catch { return '[]'; }
-}
-
-function parseSaved(json: string): string[] {
-  try {
-    const value: unknown = JSON.parse(json);
-    return Array.isArray(value) ? value.filter((id): id is string => typeof id === 'string') : [];
-  } catch { return []; }
-}
-
 export function Courses() {
   const [filter, setFilter] = useState<(typeof courseCategories)[number]>('All');
   const [openId, setOpenId] = useState(courses[0].id);
-  const savedBefore = useBrowserValue(readSaved, '[]');
-  const [savedNow, setSaved] = useState<string[] | null>(null);
-  const saved = savedNow ?? parseSaved(savedBefore);
   const inCategory = (category: typeof filter) => courses.filter((course) => category === 'All' || course.category === category);
   const visible = inCategory(filter);
   const choose = (category: typeof filter) => {
@@ -46,36 +29,29 @@ export function Courses() {
     const next = inCategory(category);
     if (!next.some((course) => course.id === openId)) setOpenId(next[0].id);
   };
-  const toggleSaved = (id: string) => {
-    const next = saved.includes(id) ? saved.filter((item) => item !== id) : [...saved, id];
-    setSaved(next);
-    try { localStorage.setItem(SAVED_KEY, JSON.stringify(next)); } catch { /* ignore */ }
-  };
   return (
     <section className="section section-soft" id="courses" aria-labelledby="courses-title">
       <div className="wrap">
         <div className="split-head">
-          <h2 id="courses-title">Pick a course and start today</h2>
-          <p>Choose one to see what it covers. If yours isn’t listed, tell Lumo what you want to learn and build your own.</p>
+          <h2 id="courses-title">What will you study?</h2>
+          <p>These are examples. In the app you name your own course, add its topics and your files, and study it with Lumo.</p>
         </div>
-        <div className="course-filters" role="group" aria-label="Filter courses">
+        <div className="course-filters" role="group" aria-label="Filter examples">
           {courseCategories.map((item) => <button key={item} aria-pressed={filter === item} onClick={() => choose(item)}>{item} <span>{inCategory(item).length}</span></button>)}
         </div>
         <ul className="catalogue">
           {visible.map((course) => {
             const open = course.id === openId;
-            const isSaved = saved.includes(course.id);
             return (
               <li key={course.id}>
                 <h3><button className="catalogue-row" aria-expanded={open} aria-controls={`course-${course.id}`} onClick={() => setOpenId(course.id)}>{course.title}<span>{course.category}</span></button></h3>
                 <div className="syllabus" id={`course-${course.id}`} hidden={!open}>
                   <p className="syllabus-title" aria-hidden="true">{course.title}</p>
                   <p>{course.summary}</p>
-                  <h4>What you’ll cover</h4>
+                  <h4>Topics you could add</h4>
                   <ol>{course.topics.map((topic) => <li key={topic}>{topic}</li>)}</ol>
                   <div className="syllabus-actions">
-                    <a className="button" href={SIGNUP_URL} aria-label={`Start ${course.title}`} onClick={() => track('course_card_click', { course: course.title })}>Start this course</a>
-                    <button className="button button-quiet" aria-pressed={isSaved} aria-label={`Save ${course.title}`} onClick={() => toggleSaved(course.id)}>{isSaved ? 'Saved' : 'Save for later'}</button>
+                    <a className="button" href={SIGNUP_URL} aria-label={`Start free with ${course.title}`} onClick={() => track('course_card_click', { course: course.title })}>Start free</a>
                   </div>
                 </div>
               </li>
@@ -87,19 +63,12 @@ export function Courses() {
   );
 }
 
-export function Voices() {
+export function Film() {
   return (
-    <section className="section" id="stories" aria-labelledby="voices-title">
+    <section className="section" id="film" aria-labelledby="film-title">
       <div className="wrap">
-        <SectionHead id="voices-title" title="What studying with Lumo can feel like">Illustrative stories, not quotes from named customers.</SectionHead>
-        <ul className="voices" data-nosnippet>
-          {testimonials.map((voice, index) => (
-            <Fragment key={voice.name}>
-              <li className="card voice"><figure><blockquote>“{voice.quote}”</blockquote><figcaption><span aria-hidden="true">{voice.name[0]}</span><div><b>{voice.name}</b>{voice.role}</div></figcaption></figure></li>
-              {index === 0 && <li className="card tour-film"><TourFilm /></li>}
-            </Fragment>
-          ))}
-        </ul>
+        <SectionHead id="film-title" title="See it before you sign up">The whole app in under a minute.</SectionHead>
+        <div className="card tour-film"><TourFilm /></div>
       </div>
     </section>
   );

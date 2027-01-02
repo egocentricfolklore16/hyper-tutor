@@ -1,7 +1,7 @@
 {
   "name": "hyper-tutor",
   "version": "1.0.0",
-  "description": "HyperTutor is an intelligent, productivity-driven companion built to supercharge your learning journey. Whether you're a developer, designer, or lifelong learner, HyperTutor adapts to your learning goals and delivers curated content, study streaks, real-time feedback, and motivational nudges — all in a clean, user-friendly interface.",
+  "description": "The public page for Hyper Tutor, at hypertutor.com.ng.",
   "main": "index.js",
   "scripts": {
     "dev": "vite",
@@ -36,5 +36,6 @@
     "tailwindcss": "^3.4.17",
     "typescript": "^5.7.2",
     "vite": "^6.0.7"
-  }
+  },
+  "private": true
 }

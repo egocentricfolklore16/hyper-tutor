@@ -302,16 +302,7 @@ dialog::backdrop { background: rgb(8 20 13 / .6); }
 .terms [aria-pressed="true"] { background: var(--mint); color: var(--on-mint); }
 
 /* Stories */
-.voices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
-.voice { padding: 1.75rem; }
-.voice:first-child { grid-column: span 2; }
-.voice figure { display: flex; flex-direction: column; gap: 1.5rem; height: 100%; }
-.voice blockquote { font-size: 1.125rem; font-weight: 400; line-height: 1.5; }
-.voice:first-child blockquote { font-size: clamp(1.4rem, 2.5vw, 1.9rem); font-weight: 600; line-height: 1.25; letter-spacing: -.02em; }
-.voice figcaption { display: flex; align-items: center; gap: .8rem; margin-top: auto; color: var(--ht-ink-muted); font-size: .9375rem; line-height: 1.35; }
-.voice figcaption span { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--mint-soft); color: var(--ht-primary-strong); font-size: 1.125rem; font-weight: 700; }
-.voice b { display: block; color: var(--ht-ink); }
-.tour-film { overflow: hidden; }
+.tour-film { max-width: 900px; margin-inline: auto; overflow: hidden; }
 .tour-film-frame { position: relative; aspect-ratio: 16 / 9; }
 .tour-film video { width: 100%; height: 100%; }
 .tour-film-frame button { position: absolute; inset: 0; display: grid; place-items: end start; width: 100%; padding: .75rem; }
@@ -346,9 +337,6 @@ dialog::backdrop { background: rgb(8 20 13 / .6); }
 .footer-legal { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.5rem; margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--ht-border); color: var(--ht-ink-muted); font-size: .9375rem; }
 .footer-legal span { margin-right: auto; }
 .footer-legal a, .footer-legal button { min-height: 44px; display: inline-flex; align-items: center; }
-.consent { position: fixed; right: 1rem; bottom: 1rem; z-index: 50; display: flex; flex-wrap: wrap; gap: .6rem; width: min(400px, calc(100% - 2rem)); padding: 1.1rem; border: 1px solid var(--ht-border); border-radius: 18px; background: var(--ht-surface); box-shadow: 0 24px 48px -20px rgb(10 30 18 / .45); }
-.consent p { width: 100%; font-size: 1rem; }
-.consent .button { flex: 1; }
 
 .wordmark { margin-top: 3rem; font-size: min(16vw, 13rem); font-weight: 700; line-height: 1.25; letter-spacing: -.06em; text-align: center; white-space: nowrap; color: transparent; background: linear-gradient(90deg, #34d399, #047857 55%, #06231a); -webkit-background-clip: text; background-clip: text; }
 .dark .wordmark { background-image: linear-gradient(90deg, #6ee7b7, #059669 60%, #0b4c39); }
@@ -356,7 +344,7 @@ dialog::backdrop { background: rgb(8 20 13 / .6); }
 /* Cards ease in as they scroll into view, where the browser supports it. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .section-head, .split-head, .bento > .card, .facts > div, .voice { animation: enter linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+    .section-head, .split-head, .bento > .card, .facts > div { animation: enter linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
   }
 }
 @keyframes enter { from { opacity: 0; transform: translateY(36px); } }
@@ -395,7 +383,6 @@ dialog::backdrop { background: rgb(8 20 13 / .6); }
   .bento > .bento-wide { display: flex; }
   .buddy-copy { padding-right: clamp(1.75rem, 5vw, 4.5rem); padding-bottom: 0; }
   .facts { grid-template-columns: 1fr 1fr; }
-  .voices { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 760px) {
   .audience-layout { grid-template-columns: 1fr; }
@@ -409,8 +396,7 @@ dialog::backdrop { background: rgb(8 20 13 / .6); }
   .stage { grid-template-columns: 1fr; gap: 1.25rem; }
   .nav { gap: .5rem; height: 64px; }
   .nav-actions { gap: 0; }
-  .plans, .voices { grid-template-columns: 1fr; }
-  .voice:first-child { grid-column: auto; }
+  .plans { grid-template-columns: 1fr; }
   /* The desktop screen is unreadable this small, so the phone screens take over. */
   .tour-window { width: min(300px, 86%); aspect-ratio: 390 / 844; margin: auto; border: 6px solid var(--ht-ink); border-radius: 36px; }
   .dark .tour-window { border-color: #35463f; }

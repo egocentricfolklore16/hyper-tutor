@@ -1,46 +1,17 @@
-# 🦉 HYPERTUTOR — Your AI-Powered Study Buddy
+# Hyper Tutor landing page
 
-HyperTutor is an intelligent, productivity-driven companion built to supercharge your learning journey. Whether you're a developer, designer, or lifelong learner, HyperTutor adapts to your learning goals and delivers curated content, study streaks, real-time feedback, and motivational nudges — all in a clean, user-friendly interface.
+The public page at [hypertutor.com.ng](https://hypertutor.com.ng). The app is in a separate repository.
 
----
-
-## 🚀 Features
-
-- **Smart Learning Scheduler** – Plans your learning tasks with precision and priority.
-- **AI-Powered Tutoring** – Get instant answers, code walkthroughs, design critiques, and more.
-- **Progress Tracker** – Visualize your learning journey with milestones, streaks, and habits.
-- **Gamified Learning** – Earn XP, unlock achievements, and level up your skill set.
-- **Resource Aggregator** – Pulls content from docs, videos, blogs, and courses in one place.
-- **Multimodal Interface** – Interact via chat, voice, and code snippets.
-
----
-
-## 🧠 Use Cases
-
-- Master full-stack development with tailored roadmaps
-- Prep for certifications like AWS, Google Cloud, or CompTIA
-- Get design feedback on UI/UX work in real-time
-- Build consistent habits with personalized study challenges
-
----
-
-## 🛠️ Tech Stack
-
-| Layer         | Tech                        |
-|---------------|-----------------------------|
-| Frontend      | React.js, Tailwind CSS      |
-| Backend       | Node.js, Express            |
-| AI Integration| OpenAI GPT-4o / Langchain   |
-| Auth          | Firebase Auth / JWT         |
-| Database      | MongoDB / Firestore         |
-| Hosting       | Vercel / Netlify / Render   |
-
----
-
-## 📦 Installation
+Made with React, TypeScript, Vite and Tailwind CSS. The finished page is plain HTML with a little JavaScript.
 
 ```bash
-git clone https://github.com/yourusername/hypertutor.git
-cd hypertutor
-npm install
-npm run dev
+npm ci
+npm run dev      # work on it
+npm run build    # check it and build dist/
+```
+
+Almost all the words are in `src/landing/content.ts`. Keep the plans and prices there in step with `supabase/functions/_shared/plans.js` in the app.
+
+**Only claim what the app does today.** No invented numbers, reviews, schools or partners. Real quotes need the person's written permission.
+
+Every pull request is built. A change that reaches `master` is published to Hostinger by `.github/workflows/publish.yml`.
