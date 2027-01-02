@@ -10,7 +10,7 @@ export function Closing() {
     <section className="closing" aria-labelledby="closing-title">
       <div className="wrap">
         <h2 id="closing-title">Your first session can be today</h2>
-        <p>Create a free account, set your exam date and let Lumo plan the first week.</p>
+        <p>Create a free account, add your exam date and plan your first week.</p>
         <a className="button button-ink" href={SIGNUP_URL}>Create my free account <ArrowRight size={18} aria-hidden="true" /></a>
         <img src={owl} alt="" width={440} loading="lazy" />
       </div>
@@ -37,7 +37,7 @@ function Newsletter() {
   };
   return (
     <form className="newsletter" noValidate onSubmit={submit} onFocus={() => setOwlThinking(true)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setOwlThinking(false); }}>
-      <label htmlFor="footer-email"><b>The study digest</b>Study tips and exam strategies, twice a month.</label>
+      <label htmlFor="footer-email"><b>The study digest</b>News about Hyper Tutor and study tips, now and then.</label>
       <div><input id="footer-email" type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="Email address" aria-invalid={status?.ok === false} aria-describedby="newsletter-status" /><button className="button" disabled={sending}>Subscribe</button></div>
       <p id="newsletter-status" role="status" className={status?.ok === false ? 'is-error' : ''}>{status?.text}</p>
     </form>
@@ -49,7 +49,7 @@ const footerLinks = [
   { heading: 'Explore', links: [['Who it’s for', '#audience'], ['Courses', '#courses'], ['Pricing', '#pricing'], ['Sign in', LOGIN_URL]] },
 ] as const;
 
-export function Footer({ onCookieSettings }: { onCookieSettings: () => void }) {
+export function Footer() {
   return (
     <footer className="footer">
       <div className="footer-main">
@@ -60,23 +60,7 @@ export function Footer({ onCookieSettings }: { onCookieSettings: () => void }) {
         <Newsletter />
       </div>
       <p className="wordmark" aria-hidden="true">Hyper Tutor</p>
-      <div className="footer-legal"><span>© {new Date().getFullYear()} Hyper Tutor</span><a href={`${APP_URL}/terms`}>Terms</a><a href={`${APP_URL}/privacy`}>Privacy</a><button onClick={onCookieSettings}>Cookie settings</button></div>
+      <div className="footer-legal"><span>© {new Date().getFullYear()} Hyper Tutor</span><a href={`${APP_URL}/terms`}>Terms</a><a href={`${APP_URL}/privacy`}>Privacy</a></div>
     </footer>
-  );
-}
-
-export const CONSENT_KEY = 'ht-cookie-choice';
-
-export function Consent({ onClose }: { onClose: () => void }) {
-  const choose = (choice: 'essential' | 'accepted') => {
-    try { localStorage.setItem(CONSENT_KEY, choice); } catch { /* ignore */ }
-    onClose();
-  };
-  return (
-    <div className="consent" role="region" aria-label="Cookie consent">
-      <p>We use essential cookies to run the site, and optional ones to improve it.</p>
-      <button className="button button-small button-quiet" onClick={() => choose('essential')}>Essential only</button>
-      <button className="button button-small" onClick={() => choose('accepted')}>Accept all</button>
-    </div>
   );
 }

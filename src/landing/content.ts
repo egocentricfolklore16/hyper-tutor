@@ -3,7 +3,7 @@ export const LOGIN_URL = `${APP_URL}/login`;
 export const SIGNUP_URL = `${APP_URL}/signup`;
 
 export const announcement = {
-  text: 'Exam season is here. Build your WAEC, NECO or JAMB roadmap in 5 minutes.',
+  text: 'Exam season is here. Add your WAEC, NECO or JAMB exam and practise a little every day.',
   link: 'Start free',
 };
 
@@ -15,38 +15,30 @@ export type Course = {
   title: string;
   category: CourseCategory;
   summary: string;
-  /** Up to six topics, in teaching order. Shown as the course syllabus. */
+  /** Up to six topics, in teaching order. Shown as an example of what a course can cover. */
   topics: string[];
 };
 
 export const courses: Course[] = [
-  { id: 'waec-physics', title: 'WAEC Physics Mastery', category: 'Exams', summary: 'Mechanics, waves, electricity and modern physics with Socratic practice on every topic.', topics: ['Mechanics', 'Heat', 'Waves', 'Electricity', 'Magnetism', 'Modern physics'] },
-  { id: 'jamb-english', title: 'JAMB UTME Use of English', category: 'Exams', summary: 'Lexis, structure, comprehension and oral forms, with timed mock sections.', topics: ['Lexis', 'Structure', 'Comprehension', 'Summary', 'Oral forms'] },
-  { id: 'neco-maths', title: 'NECO Mathematics Essentials', category: 'Exams', summary: 'Number, algebra, geometry and statistics broken into daily steps.', topics: ['Number', 'Algebra', 'Geometry', 'Trigonometry', 'Statistics', 'Probability'] },
+  { id: 'waec-physics', title: 'WAEC Physics', category: 'Exams', summary: 'Mechanics, waves, electricity and modern physics, one topic at a time.', topics: ['Mechanics', 'Heat', 'Waves', 'Electricity', 'Magnetism', 'Modern physics'] },
+  { id: 'jamb-english', title: 'JAMB UTME Use of English', category: 'Exams', summary: 'Lexis, structure, comprehension and oral forms in short daily sessions.', topics: ['Lexis', 'Structure', 'Comprehension', 'Summary', 'Oral forms'] },
+  { id: 'neco-maths', title: 'NECO Mathematics', category: 'Exams', summary: 'Number, algebra, geometry and statistics broken into daily steps.', topics: ['Number', 'Algebra', 'Geometry', 'Trigonometry', 'Statistics', 'Probability'] },
   { id: 'organic-chemistry', title: 'Chemistry: Organic Basics', category: 'Exams', summary: 'Functional groups, reactions and mechanisms, with spaced flashcards.', topics: ['Naming', 'Alkanes', 'Alkenes', 'Alcohols', 'Acids and esters', 'Polymers'] },
   { id: 'microeconomics', title: 'Intro to Microeconomics', category: 'University', summary: 'Demand, supply, elasticity and market structures with real-world examples.', topics: ['Demand', 'Supply', 'Elasticity', 'Costs', 'Market structures'] },
   { id: 'ican-taxation', title: 'ICAN Taxation Foundations', category: 'Professional', summary: 'Core tax principles, computations and compliance explained step by step.', topics: ['Principles', 'Personal income', 'Company tax', 'Capital gains', 'VAT', 'Compliance'] },
-  { id: 'acca-reporting', title: 'ACCA Financial Reporting Sprint', category: 'Professional', summary: 'Standards, statements and exam technique in focused daily sessions.', topics: ['Framework', 'Assets', 'Liabilities', 'Revenue', 'Group accounts', 'Analysis'] },
+  { id: 'acca-reporting', title: 'ACCA Financial Reporting', category: 'Professional', summary: 'Standards, statements and exam technique in focused daily sessions.', topics: ['Framework', 'Assets', 'Liabilities', 'Revenue', 'Group accounts', 'Analysis'] },
   { id: 'nigerian-tax', title: 'Nigerian Tax System Explained', category: 'Professional', summary: 'Income tax, VAT, company tax and administration, from first principles.', topics: ['Tax structure', 'Income tax', 'Company tax', 'VAT', 'Administration'] },
   { id: 'python', title: 'Python for Beginners', category: 'Skills', summary: 'Variables to functions to small projects, one concept at a time.', topics: ['Variables', 'Conditions', 'Loops', 'Functions', 'Data structures', 'Mini project'] },
-  { id: 'html-css', title: 'HTML & CSS in 14 Days', category: 'Skills', summary: 'Build and style real pages with a daily practice ticket.', topics: ['HTML structure', 'Forms', 'Selectors', 'Box model', 'Flex and grid', 'Responsive'] },
-  { id: 'javascript', title: 'JavaScript Fundamentals', category: 'Skills', summary: 'Logic, DOM and async basics with instant quiz feedback.', topics: ['Values', 'Functions', 'Arrays', 'Objects', 'The DOM', 'Async'] },
+  { id: 'html-css', title: 'HTML & CSS for Beginners', category: 'Skills', summary: 'Build and style real pages a little every day.', topics: ['HTML structure', 'Forms', 'Selectors', 'Box model', 'Flex and grid', 'Responsive'] },
+  { id: 'javascript', title: 'JavaScript Fundamentals', category: 'Skills', summary: 'Logic, DOM and async basics, with quizzes that explain each answer.', topics: ['Values', 'Functions', 'Arrays', 'Objects', 'The DOM', 'Async'] },
   { id: 'study-skills', title: 'Study Skills & Memory', category: 'Skills', summary: 'Pomodoro, active recall and spaced repetition that actually work.', topics: ['Focus blocks', 'Active recall', 'Spacing', 'Note-making', 'Exam technique'] },
 ];
 
 export const audiences = [
-  { name: 'Secondary school', copy: 'Roadmaps for WAEC, NECO and JAMB, practice in the style of past questions, and a tutor with the patience to explain it again. Parents can follow along with progress reports.' },
+  { name: 'Secondary school', copy: 'Daily practice for WAEC, NECO and JAMB on the topics you add, and a tutor with the patience to explain it again. Lumo writes the practice questions. They aren’t past questions.' },
   { name: 'University', copy: 'A semester plan that respects your timetable, notes and flashcards made from your own lecture material, and rooms to study in as a group.' },
-  { name: 'Professionals', copy: 'Short daily sessions that fit around work, with preparation for ICAN, ACCA, CITN and more, and spaced repetition so it stays with you.' },
-  { name: 'Schools and teams', copy: 'Class dashboards that show where knowledge is thin, assignments with integrity guardrails, and separate views for teachers and parents.' },
-];
-
-// PLACEHOLDER QUOTES. Replace with real, permissioned quotes before public launch.
-export const testimonials = [
-  { quote: 'The tutor didn’t give me the answer. It asked me one question and suddenly I understood why I’d been wrong for weeks.', name: 'Ada N.', role: 'SS3 student, Lagos' },
-  { quote: 'I set my exam date and it built the whole timetable around my lectures. I just follow the plan.', name: 'Emeka O.', role: '200L Economics' },
-  { quote: 'Ten focused minutes a day beat my old all-night cramming. The streak keeps me honest.', name: 'Zainab I.', role: 'Preparing for professional exams' },
-  { quote: 'My class can finally see which topics everyone is struggling with before the test, not after.', name: 'Mr. Bello', role: 'Secondary school teacher' },
+  { name: 'Professionals', copy: 'Short daily sessions that fit around work, for ICAN, ACCA, CITN or anything else you add, and spaced repetition so it stays with you.' },
+  { name: 'Friends and classmates', copy: 'Make a group, chat about the hard parts, and study in the same room at the same time, even when you’re far apart.' },
 ];
 
 // Mirrors the plans page in the app (/pricing). Keep the two in step.
@@ -69,7 +61,7 @@ export const sampleCards = [
 ];
 
 export const system = [
-  { title: 'Start with a plan you can follow', copy: 'Set your exam date and topics. Your week fills with sessions that fit around lectures, work and rest.', points: ['Exam roadmaps', 'Weekly planner', 'Deadlines in view', 'Protected time'] },
-  { title: 'Get unstuck without being handed the answer', copy: 'Lumo asks the question that gets you moving. You decide how much help you want.', points: ['Always guide first', 'Hints, then the answer', 'Direct help', 'Past-question practice'] },
+  { title: 'Start with a plan you can follow', copy: 'Set your exam date and topics. Your week fills with sessions that fit around lectures, work and rest.', points: ['Exam practice by day', 'Weekly planner', 'Deadlines in view', 'Protected time'] },
+  { title: 'Get unstuck without being handed the answer', copy: 'Lumo asks the question that gets you moving. You decide how much help you want.', points: ['Always guide first', 'Hints, then the answer', 'Direct help', 'Quizzes on any topic'] },
   { title: 'Come back tomorrow', copy: 'Small daily goals make it easier to show up on a hard day, and friends make it harder to skip.', points: ['Daily streaks', 'XP and challenges', 'Study groups', 'Shared rooms'] },
 ];

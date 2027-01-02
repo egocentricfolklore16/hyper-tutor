@@ -21,17 +21,20 @@ esac
 
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-url="ftp://$FTP_SERVER:$port"
+# Hostinger's FTP address is an IP, and its certificate names *.hstgr.io. Connecting to that name at our address lets curl
+# check that the server is Hostinger's before it sends the login.
+ip=$(getent ahostsv4 "$FTP_SERVER" | awk 'NR == 1 { print $1 }' || true)
+[ -n "$ip" ] || fail "The FTP address couldn't be found."
+host=publish.hstgr.io
+url="ftp://$host:$port"
 
 quote() { local v=${1//\\/\\\\}; printf '%s' "${v//\"/\\\"}"; }
 
 # Runs curl with the login, plus any extra settings from stdin. The login never
-# appears in the process list. --ssl-reqd refuses to send it unencrypted;
-# --insecure is needed because Hostinger's FTP address is an IP, which its
-# certificate doesn't name.
+# appears in the process list. --ssl-reqd refuses to send it unencrypted.
 ftp() {
   { printf 'user = "%s:%s"\n' "$(quote "$FTP_USERNAME")" "$(quote "$FTP_PASSWORD")"; cat; } |
-    curl --silent --show-error --fail-early --ssl-reqd --insecure --connect-timeout 30 --max-time 600 \
+    curl --silent --show-error --fail-early --ssl-reqd --resolve "$host:$port:$ip" --connect-timeout 30 --max-time 600 \
       --retry 3 --retry-all-errors --config - "$@"
 }
 
@@ -39,6 +42,7 @@ ftp "$url/index.html" -o "$work/live.html" </dev/null ||
   fail "Couldn't read index.html over FTP. Check the three HOSTINGER_FTP_ secrets, and that the FTP account's directory is public_html."
 grep -qF '<link rel="canonical" href="https://hypertutor.com.ng/"' "$work/live.html" ||
   fail "The FTP account opens in a folder that doesn't hold the landing page. Nothing was uploaded."
+if [ "${CHECK_ONLY:-}" = 1 ]; then echo "The FTP login works and the folder holds the landing page. Nothing was changed."; exit 0; fi
 
 (cd dist && find . -type f -printf '%P\0' | sort -z | xargs -0 sha256sum) >"$work/new"
 line='^[0-9a-f]{64}  [A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)*$'

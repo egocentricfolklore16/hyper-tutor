@@ -29,8 +29,10 @@ jobs:
       - run: npm run build
 
       - name: Publish to Hostinger
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+        # A pull request only checks that publishing would work. A fork has no secrets, so it skips this.
+        if: github.ref == 'refs/heads/master' || github.event.pull_request.head.repo.full_name == github.repository
         env:
+          CHECK_ONLY: ${{ github.event_name == 'pull_request' && '1' || '' }}
           FTP_SERVER: ${{ secrets.HOSTINGER_FTP_SERVER }}
           FTP_USERNAME: ${{ secrets.HOSTINGER_FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.HOSTINGER_FTP_PASSWORD }}

@@ -18,7 +18,7 @@ const stages: Stage[] = [
     tools: [
       { id: 'planner', name: 'Planner', copy: 'Study sessions, deadlines and protected time on one calendar.' },
       { name: 'Exam mode', copy: 'Add your exam and topics, then follow your readiness score.' },
-      { name: 'Courses', copy: 'Start from a ready-made course or build your own.' },
+      { name: 'Courses', copy: 'Build a course for anything, with your own topics and files.' },
     ],
   },
   {
